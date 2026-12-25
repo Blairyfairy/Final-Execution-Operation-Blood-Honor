@@ -1,0 +1,9 @@
+{
+  "name": "operation-blood-honor-fusion-command",
+  "version": "1.7.0",
+  "private": true,
+  "description": "Self-contained nine-stage HTML5 arcade campaign",
+  "scripts": {
+    "test": "node --check src/campaign.js && node --check src/audio.js && node tests/audio.test.cjs && node --check src/game.js && node tests/campaign.test.cjs && node tests/engine.test.cjs && node --check src/app-shell.js && node --check sw.js && node tests/app-shell.test.cjs"
+  }
+}

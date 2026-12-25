@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d13"><meta name="description" content="Operation Blood Honor: an original nine-chapter sci-fi arcade campaign.">
+<title>Operation: Blood Honor — Fusion Command</title>
+<meta name="application-name" content="Blood Honor">
+<meta name="apple-mobile-web-app-title" content="Blood Honor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Operation: Blood Honor — Fusion Command">
+<meta property="og:description" content="Nine playable encounters, four fleet wings and one original sci-fi arcade campaign.">
+<meta property="og:image" content="assets/mission-plan.png">
+<meta property="og:image:alt" content="Operation Blood Honor mission briefing artwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Operation: Blood Honor — Fusion Command">
+<meta name="twitter:description" content="Nine playable encounters and four fleet wings in a self-contained arcade campaign.">
+<meta name="twitter:image" content="assets/mission-plan.png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script defer src="src/campaign.js"></script><script defer src="src/audio.js"></script><script defer src="src/game.js"></script><script defer src="src/app-shell.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#operation">Skip to campaign</a>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Blood Honor home"><img class="mark brand-mark" src="assets/icons/icon-192.png" width="44" height="44" alt=""><span> BLOOD<span class="gold">HONOR</span><small>FUSION COMMAND</small></span></a>
+  <nav><a href="#briefing">Briefing</a><a href="#operation">Operation</a><a href="#arsenal">Fleet</a></nav>
+  <div class="top-actions"><button id="audioToggle" class="ghost" aria-pressed="false">Sound: OFF</button><button id="settingsBtn" class="ghost">⚙ Settings</button></div>
+</header>
+<main id="top">
+<section class="hero" id="briefing">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="live-dot"></span> CAMPAIGN // FUSION PROTOCOL</div>
+    <h1>OPERATION<span class="gold">:</span><br><span class="hero-title">BLOOD<br>HONOR</span></h1>
+    <p class="lede">Command your Birds of Prey fleet through nine fictional encounters. Liberate the prisoner colony, defeat the Deathstar’s hostile interceptor squadrons, and extract your allies.</p>
+    <div class="hero-ctas"><button class="primary" id="launchHero">Launch campaign <span>↗</span></button><button class="ghost" id="briefingBtn">View full briefing</button></div>
+    <div class="hero-metrics"><div><b>09</b><span>MISSION PHASES</span></div><div><b>04</b><span>FLEET WINGS</span></div><div><b>03</b><span>DIFFICULTIES</span></div></div>
+  </div>
+  <figure class="brief-art"><button id="artBtn" title="Open full-size supplied mission artwork"><img src="assets/mission-plan.png" alt="Supplied Operation China Syndrome Fusion mission infographic"></button><figcaption><span>ARCHIVE // ORIGINAL MISSION ARTWORK</span><span>CLICK TO EXPAND <b>↗</b></span></figcaption></figure>
+</section>
+<section class="campaign section" id="operation">
+  <div class="section-head"><div><div class="eyebrow">TACTICAL OPERATIONS</div><h2>Campaign command</h2></div><div class="campaign-status"><span id="completionText">0 / 9 cleared</span><div class="thinbar"><i id="completionBar"></i></div></div></div>
+  <p class="mission-select-help">Complete each mission in order to unlock the next. Locked and cleared maps cannot be selected; the campaign ends after final evacuation.</p>
+  <div class="phase-list" id="phaseList" aria-label="Sequential mission progression"></div>
+  <div class="console">
+    <div class="console-main">
+      <div class="console-top"><div><span class="live-dot"></span> <span id="phaseLabel">MISSION 01</span><strong id="stageTitle">Assembly</strong></div><div class="console-tools"><span id="gameStatus" class="status">STANDBY</span><button id="pauseBtn" title="Pause / resume" aria-label="Pause or resume" class="iconbtn">Ⅱ</button><button id="fullscreenBtn" aria-label="Toggle fullscreen" title="Fullscreen" class="iconbtn">⛶</button></div></div>
+      <div class="canvas-wrap" id="canvasWrap">
+       <canvas id="gameCanvas" width="1000" height="620" tabindex="0" aria-label="Arcade game arena"></canvas>
+       <div id="gameHUD" class="gamehud" hidden><div><b id="hudStage">01</b><span id="hudGoal">0 / 3</span></div><div class="crosshair-label" id="hudCombo"></div><div><b id="hudClock">00:00</b><span id="hudScore">000000</span></div></div>
+       <div class="overlay" id="gameOverlay"><div id="overlayContent" class="overlay-card"></div></div>
+       <div class="touch-controls" id="touchControls" hidden>
+         <div class="touch-dpad"><button data-hold="arrowup" aria-label="Move up">↑</button><button data-hold="arrowleft" aria-label="Move left">←</button><button data-hold="arrowdown" aria-label="Move down">↓</button><button data-hold="arrowright" aria-label="Move right">→</button></div>
+         <div class="touch-action"><button data-hold="shift" aria-label="Boost">BOOST</button><button data-hold="c" aria-label="Cloak">CLOAK</button><button data-hold="q" aria-label="Wing ability">WING</button><button data-hold="e" aria-label="Pulse">PULSE</button><button data-hold="space" aria-label="Fire" class="fire">FIRE</button></div>
+       </div>
+      </div>
+      <div class="faction-legend" aria-label="Combat factions"><span><i class="friendly-signal"></i> BIRDS OF PREY <b>ALLIED</b></span><span><i class="hostile-signal"></i> DEATHSTAR INTERCEPTORS <b>HOSTILE</b></span><span id="fleetStatus">03 SUPPORT WINGS</span></div>
+      <div class="console-bottom"><span><kbd>WASD</kbd> move</span><span><kbd>SPACE</kbd> fire</span><span><kbd>SHIFT</kbd> boost</span><span><kbd>C</kbd> cloak</span><span><kbd>Q</kbd> wing</span><span><kbd>E</kbd> <span id="pulseControlLabel">pulse</span></span><span><kbd>P</kbd> pause</span></div>
+    </div>
+    <aside class="sidebar">
+      <div class="side-section objective"><div class="eyebrow">ACTIVE OBJECTIVE</div><h3 id="objectiveTitle"></h3><p id="objectiveDesc"></p><div class="objective-progress"><span id="objectiveProgress">0 / 3</span><div class="bar"><i id="objectiveBar"></i></div></div><div class="missile-panel" id="missilePanel" hidden><div id="missileStatus" class="missile-status" aria-live="polite">MISSION PAYLOAD STANDBY</div><button class="primary missile-launch" id="missileLaunch" disabled>Launch fusion missile <kbd>E</kbd></button></div></div>
+      <div class="side-section"><div class="eyebrow">SHIP TELEMETRY</div><div class="meter"><label>Hull</label><span id="hullValue">100%</span><div class="bar hull"><i id="hullBar"></i></div></div><div class="meter"><label>Shield</label><span id="shieldValue">100%</span><div class="bar shield"><i id="shieldBar"></i></div></div><div class="meter"><label>Energy</label><span id="energyValue">100%</span><div class="bar energy"><i id="energyBar"></i></div></div><div class="telemetry"><div><span>PULSES</span><strong id="pulseValue">3</strong></div><div><span>WING</span><strong id="wingValue">READY</strong></div></div></div>
+      <div class="side-section radar-section"><div class="eyebrow">SECTOR RADAR</div><canvas id="radar" width="216" height="98" aria-label="Radar map"></canvas></div>
+      <div class="side-section log-section"><div class="eyebrow">COMMAND CHANNEL</div><ul id="log" aria-live="polite"></ul></div>
+    </aside>
+  </div>
+  <div class="campaign-foot"><button class="primary" id="launchBtn">Start mission</button><button class="ghost" id="restartBtn">Restart mission</button><button class="ghost" id="controlsBtn">Flight manual</button><span id="checkpointText"></span></div>
+</section>
+<section class="section" id="arsenal">
+ <div class="section-head"><div><div class="eyebrow">FLEET LOADOUT</div><h2>Choose your wing</h2></div><p>Select your lead Bird of Prey. The other three wings fly in friendly support formation.</p></div>
+ <div class="wing-grid" id="wingGrid"></div>
+</section>
+<section class="section records">
+ <div class="section-head"><div><div class="eyebrow">SERVICE RECORD</div><h2>Hall of honor</h2></div><button id="resetBtn" class="ghost">Reset local progress</button></div>
+ <div class="record-grid"><div><span>BEST SORTIE SCORE</span><b id="bestScore">0</b></div><div><span>MISSIONS CLEARED</span><b id="recordCleared">0/9</b></div><div><span>BADGES EARNED</span><b id="recordBadges">0/6</b></div><div><span>CAMPAIGN RANK</span><b id="rank">CADET</b></div></div><div class="badge-list" id="badgeList"></div>
+</section>
+</main>
+<footer><span class="footer-brand"><img src="assets/icons/icon-192.png" width="28" height="28" alt=""> BLOOD HONOR / FUSION COMMAND</span><span>Original fictional arcade game · supplied briefing art · local save only</span><button class="ghost install-button" id="installApp" hidden>Install game</button></footer>
+<dialog id="artDialog" class="art-dialog"><div class="dialog-top"><strong>Original mission plan</strong><button class="ghost close-dialog">Close ×</button></div><img src="assets/mission-plan.png" alt="Full supplied mission briefing artwork"></dialog>
+<dialog id="settingsDialog"><div class="dialog-top"><strong>Flight settings</strong><button class="ghost close-dialog">Close ×</button></div><div class="dialog-body">
+<label class="setting">Difficulty<select id="difficulty"><option value="recruit">Recruit</option><option value="veteran">Veteran</option><option value="legend">Legend</option></select></label>
+<label class="setting">Visual effects<select id="fx"><option value="full">Full</option><option value="reduced">Reduced</option></select></label>
+<div class="sound-console">
+<div class="sound-heading"><strong>Audio mixer</strong><span id="audioProfile">Patrol</span></div>
+<button id="audioMaster" type="button" class="ghost sound-switch" aria-pressed="false">Sound: OFF</button>
+<div class="setting">Music <button id="musicToggle" type="button" class="ghost sound-switch" aria-pressed="true">ON</button></div>
+<label class="setting">Music volume <span class="sound-range"><input id="volume" type="range" min="0" max="100" value="45"><output id="volumeValue">45%</output></span></label>
+<div class="setting">Sound effects <button id="effectsToggle" type="button" class="ghost sound-switch" aria-pressed="true">ON</button></div>
+<label class="setting">Effects volume <span class="sound-range"><input id="sfxVolume" type="range" min="0" max="100" value="75"><output id="sfxVolumeValue">75%</output></span></label>
+<button id="audioPreview" type="button" class="ghost">Test sound effects</button>
+<p id="audioStatus" role="status">Sound is off. Enable audio to hear the game.</p>
+</div>
+<label class="setting"><span>Touch controls</span><select id="touchMode"><option value="auto">Auto</option><option value="on">Always</option><option value="off">Off</option></select></label>
+<p>Settings apply immediately except difficulty, which takes effect on the next mission start.</p></div></dialog>
+<dialog id="controlsDialog"><div class="dialog-top"><strong>Flight manual</strong><button class="ghost close-dialog">Close ×</button></div><div class="dialog-body"><h3>Flight controls</h3><ul class="manual"><li><kbd>WASD</kbd> or arrows — move</li><li><kbd>Space</kbd> — fire with target assist; mouse aim and click for precision</li><li><kbd>Shift</kbd> — boost (uses energy)</li><li><kbd>C</kbd> — hold cloak; reduces enemy tracking and enables phase objectives</li><li><kbd>Q</kbd> — wing-specific power</li><li><kbd>E</kbd> — finite fusion pulse, area damage</li><li><kbd>P</kbd> / Escape — pause and resume</li><li>Gamepad: left stick move, right stick aim; RT/A fire, LB boost, B cloak, X wing, Y pulse, Start pause.</li><li>Touch: onscreen direction and ability buttons; tap the arena to aim and fire.</li></ul><h3>Campaign</h3><p>You command a Bird of Prey. Your three allied wings maintain formation, cloak with you, and direct support fire only against hostile station fighters. Red-marked twin-panel interceptors and guardian nodes belong to the Deathstar. No allied ship can damage your ship or be harmed by friendly fire. Complete all nine missions in order. The next mission becomes available only after the current objective is cleared. You cannot switch between missions. After the final evacuation, the campaign stays on the completed victory screen. Gold objects and cyan rescue pods are collected by flying close; red nodes and enemies are battle targets. In the last mission, rescue four pods, then press E or click Launch fusion missile to fire the fictional China Syndrome Fusion Missile. Ordinary blasters cannot destroy the station. Watch its flight and the full explosion, then fly to the jump gate in the same arena. The countdown ends after the explosion; no further maps load. Energy and shields recover after brief downtime. Every successful mission saves a checkpoint in your browser. On defeat, retry the phase with full resources.</p></div></dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+<noscript>Enable JavaScript to play this game.</noscript>
+</body></html>
